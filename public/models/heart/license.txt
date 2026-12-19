@@ -1,0 +1,8 @@
+Model Information:
+* title:	Realistic Human Heart - Diagram
+* source:	https://sketchfab.com/3d-models/realistic-human-heart-diagram-945e0786629c4f7d87995950fdc0a581
+* author:	ModoVIs (https://sketchfab.com/ModoVIs)
+
+Model License:
+* license type:	SKETCHFAB Standard (https://sketchfab.com/licenses)
+* requirements:	Under basic restrictions, use worldwide, on all types of media, commercially or not, and in all types of derivative works

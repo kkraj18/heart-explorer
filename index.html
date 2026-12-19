@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive 3D Human Heart Explorer | Karthikeyan</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div class="brand">
+        <span class="eyebrow">Interactive Anatomy Lab</span>
+        <h1>Human Heart Explorer</h1>
+        <p>Select a structure to inspect its role, or adjust heart rate to observe the cardiac cycle.</p>
+      </div>
+
+      <div class="telemetry-card">
+        <div class="telemetry-top">
+          <span class="bpm-label">Sinus Rhythm</span>
+          <span id="phaseBadge" class="phase-badge">Diastole</span>
+        </div>
+        <div class="bpm-row">
+          <strong id="bpmDisplay">72</strong>
+          <span class="bpm-unit">BPM</span>
+        </div>
+        <canvas id="ecgCanvas" width="160" height="38"></canvas>
+        <div id="stateCaption" class="state-caption">Resting baseline · ~5.0 L/min output</div>
+      </div>
+    </header>
+
+    <div class="camera-bar" aria-label="Camera views">
+      <button class="cam-btn active" data-view="front">Anterior</button>
+      <button class="cam-btn" data-view="top">Great Vessels</button>
+      <button class="cam-btn" data-view="side">Lateral</button>
+    </div>
+
+    <button id="drawerToggle" class="drawer-toggle" type="button">
+      Controls ▲
+    </button>
+
+    <aside id="ui" class="config-panel">
+      <div class="group">
+        <h3>Physiological State</h3>
+        <div class="options" data-category="bpm">
+          <button class="opt-btn active" data-value="72">Resting <span>72 BPM</span></button>
+          <button class="opt-btn" data-value="110">Active <span>110 BPM</span></button>
+          <button class="opt-btn" data-value="145">Peak <span>145 BPM</span></button>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Guided Inspection</h3>
+        <div class="options focus-grid" data-category="focus">
+          <button class="opt-btn" data-value="lv">Left Ventricle</button>
+          <button class="opt-btn" data-value="rv">Right Ventricle</button>
+          <button class="opt-btn" data-value="aorta">Aorta</button>
+          <button class="opt-btn" data-value="svc">Vena Cava</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <button id="resetBtn" class="reset-btn" type="button">Reset View &amp; Rhythm</button>
+      </div>
+    </aside>
+
+    <!-- Outside .config-panel so position: fixed centers it cleanly at the bottom -->
+    <div id="infoCard" class="info-card hidden" role="status">
+      <div class="info-header">
+        <span id="infoTag" class="info-tag">Oxygenated</span>
+        <button id="closeInfo" type="button" aria-label="Close">✕</button>
+      </div>
+      <h4 id="infoTitle">Left Ventricle</h4>
+      <p id="infoDesc">Thickest muscular chamber; pumps oxygen-rich blood into the aorta to supply the entire body.</p>
+      <div id="infoMetric" class="info-metric">Wall thickness: ~12–15 mm · Systemic pressure</div>
+    </div>
+
+    <footer class="credit-bar">
+      Built with Three.js &amp; WebXR · Drag to orbit · Scroll to zoom
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

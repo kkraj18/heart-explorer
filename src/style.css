@@ -1,0 +1,518 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(circle at 50% 42%, #f8fafc 0%, #e2edf5 60%, #cfdee9 100%);
+  color: #0f172a;
+}
+
+canvas {
+  display: block;
+}
+
+/* Header & Brand */
+.top-bar {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #0f766e;
+  margin-bottom: 3px;
+}
+
+.top-bar h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: #0f172a;
+}
+
+.top-bar p {
+  font-size: 0.78rem;
+  color: #475569;
+  margin-top: 3px;
+  max-width: 340px;
+  line-height: 1.38;
+}
+
+/* Telemetry / ECG Card */
+.telemetry-card {
+  width: 210px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  border-radius: 14px;
+  padding: 12px 14px;
+  pointer-events: auto;
+}
+
+.telemetry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.bpm-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #64748b;
+}
+
+.phase-badge {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(13, 148, 136, 0.12);
+  color: #0f766e;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.phase-badge.systole {
+  background: rgba(225, 29, 72, 0.14);
+  color: #be123c;
+}
+
+.bpm-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.bpm-row strong {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #e11d48;
+  line-height: 1;
+}
+
+.bpm-unit {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+#ecgCanvas {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.state-caption {
+  font-size: 0.64rem;
+  color: #475569;
+  margin-top: 6px;
+}
+
+/* Camera Pills */
+.camera-bar {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.cam-btn {
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  transition: all 0.18s ease;
+}
+
+.cam-btn:hover {
+  border-color: #0d9488;
+  color: #0f172a;
+}
+
+.cam-btn.active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+}
+
+/* Right-side Inspector Panel */
+.config-panel {
+  position: fixed;
+  right: 24px;
+  top: 232px;
+  width: 244px;
+  max-height: calc(100vh - 252px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+  border-radius: 16px;
+  padding: 16px;
+  z-index: 10;
+}
+
+.group h3 {
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.85px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+.focus-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+.opt-btn,
+.reset-btn {
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  background: rgba(248, 250, 252, 0.92);
+  color: #1e293b;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.options[data-category="bpm"] .opt-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.options[data-category="bpm"] .opt-btn span {
+  font-size: 0.68rem;
+  opacity: 0.72;
+}
+
+.opt-btn:hover,
+.reset-btn:hover {
+  border-color: #0d9488;
+  background: #ffffff;
+}
+
+.opt-btn.active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.reset-btn {
+  width: 100%;
+  background: rgba(241, 245, 249, 0.95);
+  color: #475569;
+}
+
+/* Bottom-Center Guided Inspection Info Card */
+.info-card {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  right: auto;
+  top: auto;
+  transform: translateX(-50%);
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 3px solid #0d9488;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+  padding: 13px 16px;
+  z-index: 30;
+}
+
+.info-card.hidden {
+  display: none;
+}
+
+.info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.info-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.65px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(225, 29, 72, 0.12);
+  color: #be123c;
+}
+
+.info-tag.deox {
+  background: rgba(14, 165, 233, 0.14);
+  color: #0369a1;
+}
+
+.info-card button {
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 0.9rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.info-card h4 {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.info-card p {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.info-metric {
+  margin-top: 8px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+/* Footer hint */
+.credit-bar {
+  position: fixed;
+  bottom: 14px;
+  left: 24px;
+  font-size: 0.68rem;
+  color: #64748b;
+  pointer-events: none;
+  z-index: 8;
+}
+
+/* WebXR AR Button — flush under the telemetry card on desktop */
+#ARButton {
+  bottom: auto !important;
+  top: 184px !important;
+  right: 24px !important;
+  left: auto !important;
+  width: 210px !important;
+  border-radius: 10px !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  padding: 9px 14px !important;
+  background: #e11d48 !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.25) !important;
+  z-index: 20 !important;
+}
+
+.drawer-toggle {
+  display: none;
+}
+
+/* Mobile Layout */
+@media (max-width: 720px) {
+  .top-bar {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .eyebrow,
+  .top-bar p,
+  .state-caption,
+  .credit-bar {
+    display: none;
+  }
+
+  .top-bar h1 {
+    font-size: 0.98rem;
+    line-height: 1.2;
+    margin-top: 6px;
+    max-width: 155px;
+  }
+
+  .telemetry-card {
+    width: 162px;
+    padding: 8px 10px;
+    flex-shrink: 0;
+  }
+
+  .bpm-label {
+    font-size: 0.56rem;
+    white-space: nowrap;
+  }
+
+  .phase-badge {
+    font-size: 0.55rem;
+    padding: 2px 6px;
+  }
+
+  .bpm-row strong {
+    font-size: 1.15rem;
+  }
+
+  #ecgCanvas {
+    height: 28px;
+    margin-top: 5px;
+  }
+
+  /* Camera pills spaced cleanly below the ECG telemetry card */
+  .camera-bar {
+    top: 112px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .cam-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 0.68rem;
+    padding: 8px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Move AR button cleanly to bottom-right beside Controls toggle */
+  #ARButton {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 14px !important;
+    right: 12px !important;
+    left: auto !important;
+    width: auto !important;
+    transform: none !important;
+    font-size: 0.66rem !important;
+    font-weight: 700 !important;
+    padding: 10px 14px !important;
+    border-radius: 999px !important;
+    opacity: 0.95 !important;
+    z-index: 25 !important;
+  }
+
+  /* Controls toggle on bottom-left so it never collides with AR button */
+  .drawer-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: fixed;
+    bottom: 14px;
+    left: 12px;
+    transform: none;
+    background: #0f172a;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 10px 16px;
+    border-radius: 999px;
+    z-index: 25;
+    cursor: pointer;
+  }
+
+  /* Drawer sits above the bottom button bar */
+  .config-panel {
+    top: auto;
+    bottom: 62px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    width: auto;
+    max-height: 44vh;
+    padding: 12px;
+    gap: 10px;
+    display: none;
+    z-index: 28;
+  }
+
+  .config-panel.open {
+    display: flex;
+  }
+
+  /* Info card sits cleanly above the bottom bar when drawer is closed,
+     and above the drawer when open */
+  .info-card {
+    bottom: 62px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    width: auto;
+    max-width: none;
+    padding: 12px 14px;
+    z-index: 32;
+  }
+
+  .config-panel.open ~ .info-card {
+    bottom: calc(62px + 205px);
+  }
+
+  .options[data-category="bpm"] {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .options[data-category="bpm"] .opt-btn {
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 6px;
+  }
+}
